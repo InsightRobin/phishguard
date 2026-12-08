@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard · Phishing URL Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#x1F6E1;</span>
+      <div>
+        <h1>PhishGuard</h1>
+        <p class="tag">Machine-learning phishing URL detector</p>
+      </div>
+    </div>
+    <span class="version">v{{ version }}</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="check-form" autocomplete="off">
+        <label for="url">Paste a URL to analyse</label>
+        <div class="row">
+          <input id="url" name="url" type="text" maxlength="2048"
+                 placeholder="e.g. http://paypal.account-verify.xyz/login" required>
+          <button type="submit" id="submit">Analyse</button>
+        </div>
+        <p class="hint">The URL is analysed as text only. PhishGuard never visits the site.</p>
+        <div class="examples">
+          Try:
+          <button type="button" class="chip" data-url="https://www.bbc.co.uk/news">bbc.co.uk/news</button>
+          <button type="button" class="chip" data-url="http://192.168.43.7:8080/paypal/verify.html">IP-host lure</button>
+          <button type="button" class="chip" data-url="https://apple.verify.k3j9x2-help.xyz/login/index.php?id=88ab21">brand in subdomain</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="label">Verdict</p>
+          <p id="verdict" class="verdict"></p>
+        </div>
+        <div class="gauge">
+          <p class="label">Risk score</p>
+          <p><span id="score" class="score"></span><span class="out-of">/100</span></p>
+        </div>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p class="label">Why</p>
+      <ul id="reasons"></ul>
+      <details>
+        <summary>URL breakdown</summary>
+        <dl id="details"></dl>
+      </details>
+    </section>
+
+    <section id="error" class="card error hidden" role="alert"></section>
+
+    {% if metrics %}
+    <section class="card">
+      <h2>Model performance</h2>
+      <p class="hint">Random Forest trained on <strong>{{ metrics.samples }}</strong> URLs
+        ({{ metrics.dataset }}), evaluated on a held-out test set of {{ metrics.test_size }}.</p>
+      <div class="stats">
+        <div><span>{{ '%.1f' % (metrics.accuracy * 100) }}%</span>Accuracy</div>
+        <div><span>{{ '%.1f' % (metrics.precision * 100) }}%</span>Precision</div>
+        <div><span>{{ '%.1f' % (metrics.recall * 100) }}%</span>Recall</div>
+        <div><span>{{ '%.3f' % metrics.roc_auc }}</span>ROC-AUC</div>
+      </div>
+      <h3>Most important features</h3>
+      <ul class="features">
+        {% for f in metrics.top_features[:6] %}
+        <li>
+          <code>{{ f.feature }}</code>
+          <meter min="0" max="{{ metrics.top_features[0].importance }}" value="{{ f.importance }}"></meter>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    Built by Robin Miah · <a href="https://github.com/InsightRobin/phishguard">Source on GitHub</a> ·
+    Educational tool, so always verify suspicious links through official channels.
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

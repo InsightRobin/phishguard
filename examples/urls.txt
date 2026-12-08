@@ -1,0 +1,10 @@
+# Example URLs for: python -m phishguard batch examples/urls.txt
+https://www.bbc.co.uk/news
+https://github.com/InsightRobin
+https://www.canterbury.ac.uk/study-here
+http://192.168.43.7:8080/paypal/verify.html
+https://apple.verify.k3j9x2-help.xyz/login/index.php?id=88ab21
+http://hmrc-refund-online.top/secure/claim.php
+https://bit.ly/3kQz9Xp
+http://microsoft.com@k2j3h4.click/office365/signin
+https://securemonzo.com/verify

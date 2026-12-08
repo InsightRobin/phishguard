@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishguard"
+version = "1.0.0"
+description = "Machine-learning phishing URL detector with a CLI, REST API and web dashboard"
+readme = "README.md"
+authors = [{ name = "Robin Miah" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["scikit-learn>=1.3", "numpy>=1.24", "joblib>=1.3", "flask>=3.0"]
+keywords = ["cybersecurity", "phishing", "machine-learning", "flask", "security"]
+
+[project.scripts]
+phishguard = "phishguard.cli:main"
+
+[tool.setuptools]
+packages = ["phishguard"]
+
+[tool.setuptools.package-data]
+phishguard = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E741"]
